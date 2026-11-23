@@ -33,6 +33,22 @@ backup:
   location that already holds WAL of another cluster. Set `backup.serverName` to a new value when reusing a bucket path.
 - A switch between `barmanObjectStore` and `plugin` requires a manual migration, see the plugin docs.
 
+## PostgreSQL parameters
+
+`cluster.postgresql` is rendered as `Cluster.spec.postgresql` unchanged; empty by default
+(existing releases render unchanged). Parameter values are strings.
+
+```yaml
+cluster:
+  postgresql:
+    parameters:
+      max_connections: "300"
+```
+
+Parameters that require a restart (`max_connections`, `shared_buffers`, ...) make CNPG
+restart the instances one by one, the primary last (switchover). With replicas,
+`max_connections` must not be lower than on the primary.
+
 ## Monitoring
 
 Disabled by default (`cluster.monitoring.enablePodMonitor: false`).

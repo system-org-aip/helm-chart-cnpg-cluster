@@ -16,6 +16,13 @@ cluster:
     # customQueriesConfigMap: []
     # customQueriesSecret: []
   bootstrap: {}
+  # Cluster.spec.postgresql as is (parameters, pg_hba, shared_preload_libraries, ...).
+  # Empty: not rendered, CNPG defaults. Changing parameters that need a restart
+  # (max_connections, shared_buffers) makes CNPG restart the instances one by one,
+  # the primary last (switchover).
+  postgresql: {}
+  #   parameters:
+  #     max_connections: "300"
 
 # Backups to S3-compatible storage via Barman Cloud.
 # Disabled by default: existing releases are rendered exactly as before.

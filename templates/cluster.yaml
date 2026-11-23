@@ -16,6 +16,11 @@ spec:
     {{- toYaml . | nindent 4 }}
   {{- end }}
 
+  {{- with .Values.cluster.postgresql }}
+  postgresql:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+
   {{- if and .Values.cluster.monitoring (not (empty .Values.cluster.monitoring)) }}
   monitoring:
     {{- toYaml .Values.cluster.monitoring | nindent 4 }}
