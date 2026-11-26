@@ -4,6 +4,9 @@ metadata:
   name: {{ .Values.cluster.name }}
 spec:
   instances: {{ .Values.cluster.instances }}
+  {{- with .Values.cluster.imageName }}
+  imageName: {{ . }}
+  {{- end }}
   
   storage:
     {{- if .Values.cluster.storageClass }}

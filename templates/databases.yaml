@@ -11,5 +11,16 @@ spec:
   name: {{ .name }}
   owner: {{ $dbOwner }}
   ensure: {{ .ensure | default "present" }}
+  {{- with .extensions }}
+  # Created by the operator as superuser (e.g. pgvector is not a trusted extension).
+  extensions:
+    {{- range . }}
+    - name: {{ .name }}
+      ensure: {{ .ensure | default "present" }}
+      {{- with .version }}
+      version: {{ . | quote }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
 ---
 {{- end }}

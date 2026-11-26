@@ -6,6 +6,9 @@ cluster:
   name: ""
   instances: ""
   storageSize: ""
+  # Operand image (Cluster.spec.imageName). Empty: the operator's default image.
+  # e.g. ghcr.io/cloudnative-pg/postgresql:17.12-standard-trixie (includes pgvector).
+  imageName: ""
   # storageClass: "standart"
   # affinity:
   #   nodeSelector: {}
@@ -84,6 +87,11 @@ backup:
 databases: []
 #  - name: ""
 #    owner: ""
+#    # Database.spec.extensions (CNPG >= 1.26), managed by the operator as superuser.
+#    extensions:
+#      - name: vector
+#        ensure: present   # default
+#        version: ""       # default: the extension's default version
 
 users: []
 #  - name: ""

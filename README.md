@@ -49,6 +49,25 @@ Parameters that require a restart (`max_connections`, `shared_buffers`, ...) mak
 restart the instances one by one, the primary last (switchover). With replicas,
 `max_connections` must not be lower than on the primary.
 
+## Image and extensions (v1.4.0)
+
+`cluster.imageName` sets `Cluster.spec.imageName`; empty keeps the operator's default
+image. `databases[].extensions` renders `Database.spec.extensions` (CNPG >= 1.26): the
+operator creates the extension as superuser, so an application role does not need to be
+one for extensions that are not trusted (pgvector). The extension must be in the image:
+the CNPG `standard` images include pgvector.
+
+```yaml
+cluster:
+  imageName: ghcr.io/cloudnative-pg/postgresql:17.12-202611230809-standard-trixie
+databases:
+  - name: backoffice-rag
+    extensions:
+      - name: vector          # ensure: present (default), version: optional
+```
+
+Both are optional: existing releases render unchanged.
+
 ## Monitoring
 
 Disabled by default (`cluster.monitoring.enablePodMonitor: false`).
